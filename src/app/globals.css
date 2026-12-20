@@ -1,0 +1,1552 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full (create form, studio bar, download page)
+ * paper: #eeebe3 · accent: #ca0013 · display: Nunito · body: Nunito
+ * nav: kept · signature: the request read-out (the headline apart from the details typed around it) · states: create, edit, dragging, files added, review list, busy, error, warnings
+ * axes: offwhite/Nunito 900/red · posture: settled · contrast: checked by hand (muted text 5.9:1 light, 7:1 dark) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the brand, shell and home layout are kept by request, so only the form's composition changes */
+/* Hallmark · dismissed 40 · the selected chip is white on #171e19 in light and #101512 on #eef1ec in dark, about 17:1 each; the linter paired the dark label with the light fill */
+/* Hallmark · dismissed 41 · same pair as 40: label and fill come from one theme block at a time, never mixed */
+/* Hallmark · dismissed 49 · the + menu items carry a title and a one-line description that are meant to wrap inside the 420px menu */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --color-charcoal: #171e19;
+  --color-ember: #ca0013;
+  --color-sage: #b7c6c2;
+  --color-offwhite: #eeebe3;
+  --color-paper: #eeebe3;
+  --color-ink: #171e19;
+  --color-flame: #ca0013;
+  --color-teal: #171e19;
+  --color-studio: #171e19;
+  --color-studio-2: #1c2520;
+  --color-hairline: rgba(183, 198, 194, 0.3);
+  --radius-card: 40px;
+  --radius-nested: 24px;
+  --radius-chip: 16px;
+  --shadow-soft: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+  --shadow-red: 0 12px 28px -8px rgba(202, 0, 19, 0.35);
+}
+
+:root {
+  color-scheme: light;
+  --sf-charcoal: #171e19;
+  --sf-red: #ca0013;
+  --sf-sage: #b7c6c2;
+  --sf-offwhite: #eeebe3;
+  --sf-white: #ffffff;
+  --sf-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+  --sf-shadow-red: 0 12px 28px -8px rgba(202, 0, 19, 0.35);
+  --sf-border: rgba(183, 198, 194, 0.28);
+  --sf-border-strong: rgba(183, 198, 194, 0.45);
+  --sf-text-2: #39463f;
+  --sf-red-text: #8f000e;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  background: var(--sf-offwhite);
+  color: var(--sf-charcoal);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(202, 0, 19, 0.16);
+  color: var(--sf-charcoal);
+}
+
+/* ── Type scale (Nunito, heavy weights) ─────────────────────────────── */
+.sf-heading {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 6.4vw, 32px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--sf-charcoal);
+}
+
+.sf-subheading {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--sf-charcoal);
+}
+
+.sf-label {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--sf-sage);
+}
+
+.sf-display {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+}
+
+.sf-muted {
+  color: #5c6a63;
+  font-weight: 500;
+}
+
+/* ── Surfaces ───────────────────────────────────────────────────────── */
+.sf-card {
+  background: var(--sf-white);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--sf-border);
+  box-shadow: var(--sf-shadow);
+}
+
+.sf-nested {
+  border-radius: var(--radius-nested);
+  border: 1px solid var(--sf-border);
+  background: var(--sf-white);
+}
+
+.sf-bento {
+  border-radius: var(--radius-chip);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(183, 198, 194, 0.22);
+  backdrop-filter: blur(12px);
+  padding: 12px;
+}
+
+.sf-chip {
+  border-radius: var(--radius-chip);
+  background: var(--sf-white);
+  border: 1px solid var(--sf-border);
+}
+
+.sf-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(183, 198, 194, 0.24);
+}
+
+.sf-dark-card {
+  background: var(--sf-charcoal);
+  border-radius: var(--radius-card);
+  color: var(--sf-offwhite);
+  border: 1px solid rgba(183, 198, 194, 0.2);
+}
+
+/* ── Buttons (spec: red primary, white secondary w/ sage border) ────── */
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  padding: 13px 20px;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sf-btn:active {
+  transform: scale(0.985);
+}
+
+.sf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sf-btn-primary {
+  background: var(--sf-red);
+  color: #fff;
+  border: 1px solid var(--sf-red);
+  box-shadow: var(--sf-shadow-red);
+}
+
+.sf-btn-primary:hover:not(:disabled) {
+  background: #a80010;
+  border-color: #a80010;
+}
+
+.sf-btn-secondary {
+  background: var(--sf-white);
+  color: var(--sf-charcoal);
+  border: 1px solid var(--sf-border-strong);
+}
+
+.sf-btn-secondary:hover:not(:disabled) {
+  border-color: var(--sf-charcoal);
+}
+
+.sf-btn-ghost {
+  background: transparent;
+  color: var(--sf-charcoal);
+  border: 1px solid transparent;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.sf-btn-ghost:hover:not(:disabled) {
+  background: rgba(183, 198, 194, 0.22);
+}
+
+.sf-btn-dark {
+  background: var(--sf-charcoal);
+  color: var(--sf-offwhite);
+  border: 1px solid var(--sf-charcoal);
+}
+
+.sf-btn-dark:hover:not(:disabled) {
+  background: #0f1512;
+}
+
+/* ── Inputs ─────────────────────────────────────────────────────────── */
+.sf-input {
+  width: 100%;
+  background: var(--sf-white);
+  color: var(--sf-charcoal);
+  border: 1px solid var(--sf-border);
+  border-radius: 16px;
+  padding: 11px 14px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sf-input::placeholder {
+  color: #9aa8a2;
+  font-weight: 500;
+}
+
+.sf-input:focus {
+  outline: none;
+  border-color: var(--sf-charcoal);
+  box-shadow: 0 0 0 3px rgba(183, 198, 194, 0.35);
+}
+
+.sf-textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ── Selector + floating nav ────────────────────────────────────────── */
+.sf-snap {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 2px 2px 6px;
+}
+
+.sf-snap::-webkit-scrollbar {
+  display: none;
+}
+
+.sf-snap > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+.sf-nav {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 60;
+  height: 64px;
+  border-radius: 999px;
+  background: var(--sf-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px;
+  box-shadow: 0 18px 40px -16px rgba(23, 30, 25, 0.55);
+}
+
+.sf-fab {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--sf-red);
+  border: 4px solid var(--sf-offwhite);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transform: translateY(-32px);
+  box-shadow: 0 12px 26px -8px rgba(202, 0, 19, 0.5);
+  transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.sf-fab:hover {
+  transform: translateY(-34px) scale(1.03);
+  background: #a80010;
+}
+
+.sf-nav-item {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--sf-sage);
+  transition: color 0.2s ease, background-color 0.2s ease;
+  font-size: 18px;
+}
+
+.sf-nav-item[data-active="true"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Misc ───────────────────────────────────────────────────────────── */
+.sf-divider {
+  height: 1px;
+  background: var(--sf-border);
+}
+
+.sf-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sf-scroll::-webkit-scrollbar-thumb {
+  background: rgba(183, 198, 194, 0.55);
+  border-radius: 99px;
+}
+
+.sf-scroll-dark::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sf-scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(183, 198, 194, 0.3);
+  border-radius: 99px;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes sf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sf-rise {
+  animation: sf-rise 0.35s ease both;
+}
+
+@keyframes sf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sf-spin {
+  animation: sf-spin 1.1s linear infinite;
+}
+
+.sf-check {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--sf-border-strong);
+  background: var(--sf-white);
+  display: grid;
+  place-items: center;
+  color: var(--sf-sage);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sf-check:hover {
+  background: var(--sf-red);
+  border-color: var(--sf-red);
+  color: #fff;
+}
+
+.sf-blob {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(183, 198, 194, 0.2);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.sf-badge {
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--sf-red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid var(--sf-offwhite);
+}
+
+select.sf-input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #5c6a63 50%), linear-gradient(135deg, #5c6a63 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+
+textarea.sf-input,
+input.sf-input {
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .sf-nav {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(560px, calc(100% - 32px));
+    bottom: 16px;
+  }
+}
+
+/* ── Compatibility utilities (used by the studio + slide renderer) ──── */
+.slide-canvas {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+.slide-canvas * {
+  box-sizing: border-box;
+}
+
+.mono-label {
+  font-family: "Nunito", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--sf-sage);
+}
+
+.scroll-thin,
+.sf-scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 198, 194, 0.35) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar,
+.sf-scroll-dark::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb,
+.sf-scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(183, 198, 194, 0.32);
+  border-radius: 99px;
+}
+
+.studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(183, 198, 194, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 198, 194, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Instant tooltips (data-tip) ─────────────────────────────────────── */
+.sf-tip {
+  position: relative;
+}
+.sf-tip[data-tip]:hover::after,
+.sf-tip[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 230px;
+  white-space: normal;
+  text-align: left;
+  background: #0e1410;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 6px 9px;
+  border-radius: 8px;
+  z-index: 80;
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+/* Keep tooltips on screen at the right edge of the toolbar and in the right-hand column of the AI buttons. */
+header .sf-tip:nth-last-child(-n + 3)[data-tip]:hover::after,
+.sf-tip-below:nth-child(even)[data-tip]:hover::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* ── Click-to-edit text on the studio canvas ─────────────────────────── */
+.sf-editing .sf-editable {
+  cursor: text;
+  border-radius: 3px;
+  outline: 1px dashed transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+}
+.sf-editing .sf-editable:hover {
+  outline-color: rgba(202, 0, 19, 0.6);
+}
+.sf-editing .sf-editable:focus {
+  outline: 2px solid #ca0013;
+  background: rgba(202, 0, 19, 0.06);
+}
+
+/* ── Toasts ──────────────────────────────────────────────────────────── */
+@keyframes sf-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sf-toast {
+  animation: sf-toast-in 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-toast {
+    animation: none;
+  }
+}
+
+/* ── Light editor theme ──────────────────────────────────────────────────
+   The studio (.sf-studio: the editor and the build view at /studio/new) is styled with fixed dark colours. It
+   follows the Light/Dark choice made on the home page, with no switch of its own: unless <html data-theme="dark">
+   is set (by the boot script, before the first paint), these rules remap exactly those colour utilities (matched as
+   whole class tokens), so the light theme needs no change to the components. Anything inside .studio-keep-dark
+   (the full-screen preview) keeps its dark styling. These rules are unlayered, so they win over Tailwind utilities. */
+html:not([data-theme="dark"]) .sf-studio[class~="bg-[#171e19]"],
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[#171e19]"]:not(.studio-keep-dark *) {
+  background-color: #ffffff;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[#12161c]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[#151a20]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[#242b34]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[rgba(255,255,255,0.045)]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[rgba(0,0,0,0.28)]"]:not(.studio-keep-dark *) {
+  background-color: #ffffff;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[#1f2a23]"]:not(.studio-keep-dark *) {
+  background-color: #e9e6dd;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[rgba(255,255,255,0.07)]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="bg-[rgba(255,255,255,0.06)]"]:not(.studio-keep-dark *) {
+  background-color: rgba(23, 30, 25, 0.07);
+}
+html:not([data-theme="dark"]) .sf-studio [class~="hover:bg-[rgba(255,255,255,0.035)]"]:hover:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="hover:bg-[rgba(255,255,255,0.07)]"]:hover:not(.studio-keep-dark *) {
+  background-color: rgba(23, 30, 25, 0.06);
+}
+html:not([data-theme="dark"]) .sf-studio[class~="text-[#eeebe3]"],
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#eeebe3]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#ffffff]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#d3ddd7]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#dfe5e0]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#d6dbe2]"]:not(.studio-keep-dark *) {
+  color: #171e19;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#b7c6c2]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#9aa8a2]"]:not(.studio-keep-dark *) {
+  color: #4c5a53;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#8a978f]"]:not(.studio-keep-dark *) {
+  color: #5c6a63;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#ffb3bd]"]:not(.studio-keep-dark *) {
+  color: #8f000e;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#8ad4a8]"]:not(.studio-keep-dark *) {
+  color: #1d7a45;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="text-[#f3d3a4]"]:not(.studio-keep-dark *) {
+  color: #8a5a00;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="hover:text-white"]:hover:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="hover:text-[#c8cfd8]"]:hover:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="hover:text-[#eeebe3]"]:hover:not(.studio-keep-dark *) {
+  color: #171e19;
+}
+html:not([data-theme="dark"]) .sf-studio [class~="border-[rgba(183,198,194,0.22)]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="border-[rgba(183,198,194,0.24)]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="border-[rgba(183,198,194,0.26)]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="border-[rgba(183,198,194,0.3)]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="border-[rgba(183,198,194,0.32)]"]:not(.studio-keep-dark *),
+html:not([data-theme="dark"]) .sf-studio [class~="border-[rgba(183,198,194,0.5)]"]:not(.studio-keep-dark *) {
+  border-color: rgba(23, 30, 25, 0.16);
+}
+html:not([data-theme="dark"]) .sf-studio [class~="studio-grid"] {
+  background-image:
+    linear-gradient(to right, rgba(23, 30, 25, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 30, 25, 0.05) 1px, transparent 1px);
+}
+html:not([data-theme="dark"]) .sf-studio .scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(23, 30, 25, 0.22);
+}
+
+/* ── Studio surfaces: the home page's look, same layout ───────────────────
+   The studio sits on the page background like the home page does: each column is its own rounded card (white, or the
+   home page's dark card colour), with the same soft shadow, and the slide sits on a lightly tinted stage. */
+.sf-studio {
+  --st-card: #ffffff;
+  --st-stage: #f6f4ee;
+  --st-line: rgba(183, 198, 194, 0.34);
+  --st-grid: rgba(183, 198, 194, 0.16);
+  --st-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+}
+html[data-theme="dark"] .sf-studio {
+  --st-card: #1a211d;
+  --st-stage: #141a16;
+  --st-line: rgba(183, 198, 194, 0.16);
+  --st-grid: rgba(183, 198, 194, 0.06);
+  --st-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55);
+}
+.st-card {
+  background-color: var(--st-card);
+  border: 1px solid var(--st-line);
+  box-shadow: var(--st-shadow);
+}
+.st-stage {
+  background-color: var(--st-stage);
+  border: 1px solid var(--st-line);
+  background-image:
+    linear-gradient(to right, var(--st-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--st-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+/* Dark mode uses the home page's dark palette rather than the editor's older greens. */
+html[data-theme="dark"] .sf-studio [class~="bg-[#171e19]"]:not(.studio-keep-dark *) {
+  background-color: #1a211d;
+}
+html[data-theme="dark"] .sf-studio [class~="bg-[#12161c]"]:not(.studio-keep-dark *),
+html[data-theme="dark"] .sf-studio [class~="bg-[#151a20]"]:not(.studio-keep-dark *),
+html[data-theme="dark"] .sf-studio [class~="bg-[#242b34]"]:not(.studio-keep-dark *),
+html[data-theme="dark"] .sf-studio [class~="bg-[rgba(0,0,0,0.28)]"]:not(.studio-keep-dark *) {
+  background-color: #141a16;
+}
+
+/* ── Studio build animation (Canva-style assembly of each real slide) ──── */
+/* The crew: named cursors (Designer, Writer, Photo, Charts, Reviewer), each with its own selection box, building the
+   slide together as in a shared design file. Placed and moved by StudioBuild; the box grows to the piece being made. */
+.sf-crew {
+  --w: 0px;
+  --h: 0px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.sf-crew-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  opacity: 0;
+  border: 2px solid var(--crew);
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--crew) 16%, transparent);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.sf-crew[data-busy="true"] .sf-crew-box {
+  opacity: 1;
+}
+.sf-crew-box > i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ffffff;
+  border: 1.5px solid var(--crew);
+  border-radius: 2px;
+}
+.sf-crew-box > i[data-corner="tl"] { left: -4.5px; top: -4.5px; }
+.sf-crew-box > i[data-corner="tr"] { right: -4.5px; top: -4.5px; }
+.sf-crew-box > i[data-corner="bl"] { left: -4.5px; bottom: -4.5px; }
+.sf-crew-box > i[data-corner="br"] { right: -4.5px; bottom: -4.5px; }
+.sf-crew-pointer {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  display: flex;
+  align-items: flex-start;
+  transform-origin: 4px 3px;
+}
+.sf-crew-pointer > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+.sf-crew-pill {
+  margin: 15px 0 0 -6px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px 10px 10px 10px;
+  background: var(--crew);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 7px 5px;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45);
+}/* Typing caret that runs along a title as it is typed (placed and moved by StudioBuild). */
+.sf-caret {
+  position: absolute;
+  z-index: 4;
+  width: 3px;
+  border-radius: 2px;
+  background: #7c3aed;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+/* A finished slide's copy flying into its place in the slide rail. */
+.sf-fly-ghost {
+  position: fixed;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 0 0;
+  border-radius: 16px;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.5);
+}
+@keyframes sf-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.sf-check-pop {
+  animation: sf-check-pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sf-file-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.sf-file-fill {
+  animation: sf-file-fill 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-crew,
+  .sf-crew-box,
+  .sf-check-pop,
+  .sf-file-fill {
+    transition: none;
+    animation: none;
+  }
+}
+
+.rise {
+  animation: sf-rise 0.35s ease both;
+}
+
+.spin-slow {
+  animation: sf-spin 1.1s linear infinite;
+}
+
+.display {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.hairline {
+  border-color: var(--sf-border);
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(183, 198, 194, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 198, 194, 0.22) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Diagram editor (React Flow): visible keyboard focus on nodes and handles. */
+.sf-flow .react-flow__node:focus-visible,
+.sf-flow .react-flow__edge:focus-visible .react-flow__edge-path {
+  outline: 2px solid #8f000e;
+  outline-offset: 2px;
+}
+.sf-flow .react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background: #8f000e;
+  border: 1px solid #fff;
+}
+
+/* ── Dark mode for the public site ────────────────────────────────────────
+   <html data-theme="dark"> is set by the boot script in layout.tsx and by ThemeToggle. Only pages wrapped in .sf-site
+   change (home, tools, templates, privacy, download); the editor follows the same choice (see .sf-studio above). Slide previews
+   (.slide-canvas) always show the deck's real theme. Like the light editor rules above, these rules are unlayered, so they win
+   over Tailwind's utilities without !important. */
+.sf-theme-toggle {
+  background: rgba(183, 198, 194, 0.22);
+  border: 1px solid var(--sf-border);
+}
+.sf-theme-option {
+  color: #5c6a63;
+}
+.sf-theme-option[aria-pressed="true"] {
+  background: var(--sf-white);
+  color: var(--sf-charcoal);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.18);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+html[data-theme="dark"] body:has(.sf-site),
+html[data-theme="dark"] body:has(.sf-studio) {
+  /* Also behind the editor's rounded frame, so no light page shows around a dark studio. */
+  background: #101512;
+  color: #e8ebe7;
+}
+html[data-theme="dark"] .sf-site {
+  --sf-charcoal: #eef1ec;
+  --sf-offwhite: #101512;
+  --sf-white: #1a211d;
+  --sf-text-2: #c9d3cd;
+  --sf-red-text: #ff8f99;
+  --sf-border: rgba(183, 198, 194, 0.16);
+  --sf-border-strong: rgba(183, 198, 194, 0.3);
+  --sf-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55);
+  /* Tailwind's text-charcoal / bg-offwhite / hover:border-charcoal read these. */
+  --color-charcoal: #eef1ec;
+  --color-ink: #eef1ec;
+  --color-offwhite: #101512;
+  --color-paper: #101512;
+  color: #e8ebe7;
+}
+html[data-theme="dark"] .sf-site .slide-canvas {
+  /* Restore the light values inside slide previews (they draw with the deck theme, never the site theme). */
+  --sf-charcoal: #171e19;
+  --sf-offwhite: #eeebe3;
+  --sf-white: #ffffff;
+  --sf-text-2: #39463f;
+  --sf-red-text: #8f000e;
+  --color-charcoal: #171e19;
+  --color-ink: #171e19;
+  --color-offwhite: #eeebe3;
+  --color-paper: #eeebe3;
+}
+html[data-theme="dark"] .sf-site .sf-theme-option {
+  color: #94a19a;
+}
+
+/* ── Footer credit card ("Built by"): large, labelled and readable in both modes ── */
+.sf-credit {
+  background: var(--sf-white);
+  border: 1px solid var(--sf-border-strong);
+  box-shadow: 0 18px 40px -26px rgba(23, 30, 25, 0.45);
+}
+.sf-credit-name {
+  color: var(--sf-charcoal);
+}
+.sf-credit-sub {
+  color: #56635c;
+}
+.sf-credit-btn {
+  background: #f3f0e9;
+  border: 1px solid rgba(183, 198, 194, 0.55);
+  color: var(--sf-charcoal);
+}
+.sf-credit-btn:hover {
+  color: #ca0013;
+  border-color: #ca0013;
+}
+html[data-theme="dark"] .sf-credit {
+  background: #1a211d;
+  border-color: rgba(183, 198, 194, 0.2);
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.8);
+}
+html[data-theme="dark"] .sf-credit-name {
+  color: #f1f4f2;
+}
+html[data-theme="dark"] .sf-credit-sub {
+  color: #b3bfb8;
+}
+html[data-theme="dark"] .sf-credit-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(183, 198, 194, 0.28);
+  color: #e8ece9;
+}
+html[data-theme="dark"] .sf-credit-btn:hover {
+  color: #ff8a96;
+  border-color: #ff8a96;
+}
+html[data-theme="dark"] .sf-site .sf-muted {
+  color: #a7b3ac;
+}
+html[data-theme="dark"] .sf-site .sf-glass,
+html[data-theme="dark"] .sf-site .sf-bento {
+  background: rgba(26, 33, 29, 0.8);
+}
+html[data-theme="dark"] .sf-site .sf-dark-card,
+html[data-theme="dark"] .sf-site .sf-nav {
+  background: #0a0e0c;
+}
+html[data-theme="dark"] .sf-site .sf-input::placeholder {
+  color: #7d8a83;
+}
+html[data-theme="dark"] .sf-site .sf-blob {
+  background: rgba(183, 198, 194, 0.07);
+}
+/* Selected pills and step numbers are charcoal-on-white in light mode; in dark mode they invert to light-on-dark. */
+html[data-theme="dark"] .sf-site .bg-charcoal:not(.slide-canvas *) {
+  color: #101512;
+}
+html[data-theme="dark"] .sf-site .bg-white:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="bg-[#ffffff]"]:not(.slide-canvas *) {
+  background-color: #1a211d;
+}
+html[data-theme="dark"] .sf-site [class~="hover:bg-white"]:hover:not(.slide-canvas *) {
+  background-color: #232c27;
+}
+html[data-theme="dark"] .sf-site [class~="bg-[#f3efe2]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="bg-[#f3f5f4]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="bg-[#f3f0e9]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="bg-[#eeebe3]"]:not(.slide-canvas *) {
+  background-color: #222a25;
+}
+html[data-theme="dark"] .sf-site [class~="bg-[#fde8ea]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="bg-[#fdeaea]"]:not(.slide-canvas *) {
+  background-color: rgba(202, 0, 19, 0.2);
+}
+html[data-theme="dark"] .sf-site [class~="bg-[#e6f1ea]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="bg-[#eaf6ef]"]:not(.slide-canvas *) {
+  background-color: rgba(29, 122, 69, 0.22);
+}
+html[data-theme="dark"] .sf-site[class~="text-[#171e19]"],
+html[data-theme="dark"] .sf-site [class~="text-[#171e19]"]:not(.slide-canvas *) {
+  color: #eef1ec;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#26302a]"]:not(.slide-canvas *) {
+  color: #dfe5e0;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#39463f]"]:not(.slide-canvas *) {
+  color: #c9d3cd;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#4c5a53]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="text-[#4c5a52]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="text-[#4a574f]"]:not(.slide-canvas *) {
+  color: #b4c0b9;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#5c6a63]"]:not(.slide-canvas *) {
+  color: #a7b3ac;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#6d7a72]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="text-[#8a978f]"]:not(.slide-canvas *) {
+  color: #94a19a;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#8f000e]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="text-[#a80010]"]:not(.slide-canvas *) {
+  color: #ff8f99;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#ca0013]"]:not(.slide-canvas *) {
+  color: #ff5a67;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#1d7a45]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="text-[#1f6b46]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="text-[#1f6b3a]"]:not(.slide-canvas *) {
+  color: #7fd6a2;
+}
+html[data-theme="dark"] .sf-site [class~="text-[#7a6a2f]"]:not(.slide-canvas *),
+html[data-theme="dark"] .sf-site [class~="text-[#9a6a00]"]:not(.slide-canvas *) {
+  color: #e0c879;
+}
+html[data-theme="dark"] .sf-site [class~="hover:text-[#ca0013]"]:hover:not(.slide-canvas *) {
+  color: #ff5a67;
+}
+html[data-theme="dark"] .sf-site [class~="bg-[#fff4dc]"]:not(.slide-canvas *) {
+  background-color: rgba(154, 106, 0, 0.22);
+}
+
+/* ── Information pages (About, Contact, Terms, Privacy) ─────────────────── */
+.sf-prose {
+  color: var(--sf-text-2);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.sf-prose h2 {
+  margin-top: 1.9em;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--sf-charcoal);
+}
+.sf-prose h2:first-child {
+  margin-top: 0;
+}
+.sf-prose p,
+.sf-prose ul,
+.sf-prose ol {
+  margin-top: 0.7em;
+}
+.sf-prose ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.sf-prose ol {
+  list-style: decimal;
+  padding-left: 1.25em;
+}
+.sf-prose li + li {
+  margin-top: 0.3em;
+}
+.sf-prose a {
+  font-weight: 800;
+  color: var(--sf-red-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sf-prose strong {
+  font-weight: 800;
+  color: var(--sf-charcoal);
+}
+
+/* ── Home demo animation (CreationShowcase) ───────────────────────────── */
+.sf-demo-caret {
+  display: inline-block;
+  width: 0.45cqw;
+  min-width: 2px;
+  height: 1em;
+  margin-left: 0.4cqw;
+  vertical-align: -0.12em;
+  animation: sf-demo-blink 0.9s steps(1) infinite;
+}
+@keyframes sf-demo-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.sf-demo-spin {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  border: 0.45cqw solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: sf-spin 0.7s linear infinite;
+}
+.sf-demo-ripple {
+  position: absolute;
+  left: -2.4cqw;
+  top: -2.4cqw;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  border-radius: 50%;
+  border: 0.5cqw solid;
+  animation: sf-demo-ripple 0.5s ease-out forwards;
+}
+@keyframes sf-demo-ripple {
+  from {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-demo-caret,
+  .sf-demo-spin,
+  .sf-demo-ripple {
+    animation: none;
+  }
+}
+
+/* ── Editor "applying a change" animation (studio/EditingAnimation) ───── */
+.sf-edit-line {
+  display: block;
+  width: 0;
+  animation: sf-edit-wipe 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+@keyframes sf-edit-wipe {
+  0%,
+  8% {
+    width: 0;
+  }
+  55%,
+  88% {
+    width: var(--w, 40px);
+  }
+  100% {
+    width: var(--w, 40px);
+    opacity: 0.2;
+  }
+}
+.sf-edit-bar {
+  transform-origin: bottom;
+  animation: sf-edit-grow 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+@keyframes sf-edit-grow {
+  0%,
+  10% {
+    transform: scaleY(0.15);
+  }
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+.sf-edit-spark {
+  animation: sf-edit-spark 1.2s ease-in-out infinite;
+}
+@keyframes sf-edit-spark {
+  50% {
+    transform: scale(1.35) rotate(15deg);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-edit-line,
+  .sf-edit-bar,
+  .sf-edit-spark {
+    animation: none;
+  }
+  .sf-edit-line {
+    width: var(--w, 40px);
+  }
+}
+/* ── Create form (Hallmark redesign, app scope) ─────────────────────────
+   Calm, dense controls: plain sentence-case questions, one chip style for every single choice, one settings-row
+   recipe, red only for the main action and the Create / Edit switch. Every colour comes from a token below. */
+:root {
+  --sf-muted: #5c6a63;
+  --sf-fill: rgba(183, 198, 194, 0.2);
+  --sf-on-ink: #ffffff;
+  --sf-on-red: #ffffff;
+  --sf-red-hover: #a80010;
+  --sf-red-tint: rgba(202, 0, 19, 0.07);
+  --sf-red-line: rgba(202, 0, 19, 0.55);
+  --sf-good: #1d7a45;
+  --sf-good-tint: rgba(29, 122, 69, 0.08);
+  --sf-lift: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --sf-pop: 0 24px 50px -18px rgba(0, 0, 0, 0.35);
+  --cf-dur: 140ms;
+}
+:root[data-theme="dark"] {
+  --sf-muted: #a3b2aa;
+  --sf-fill: rgba(183, 198, 194, 0.1);
+  --sf-on-ink: #101512;
+  --sf-red-tint: rgba(255, 143, 153, 0.1);
+  --sf-red-line: rgba(255, 143, 153, 0.5);
+  --sf-good: #86d6a8;
+  --sf-good-tint: rgba(134, 214, 168, 0.1);
+  --sf-lift: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+html,
+body {
+  overflow-x: clip;
+}
+.cf-q {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sf-charcoal);
+}
+.cf-hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--sf-muted);
+}
+.cf-task {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--sf-red-text);
+  background: transparent;
+  border: 2px solid var(--sf-red-line);
+  transition: background-color var(--cf-dur) ease, color var(--cf-dur) ease, border-color var(--cf-dur) ease;
+}
+.cf-task:hover:not([aria-selected="true"]):not(:disabled) {
+  background: var(--sf-red-tint);
+}
+.cf-task[aria-selected="true"] {
+  color: var(--sf-on-red);
+  background: var(--sf-red);
+  border-color: var(--sf-red);
+  box-shadow: var(--sf-shadow-red);
+}
+.cf-task:active:not(:disabled),
+.cf-chip:active:not(:disabled),
+.cf-seg-btn:active {
+  transform: scale(0.98);
+}
+.cf-task:disabled,
+.cf-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.cf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--sf-border-strong);
+  background: var(--sf-white);
+  color: var(--sf-charcoal);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  transition: background-color var(--cf-dur) ease, border-color var(--cf-dur) ease, color var(--cf-dur) ease;
+}
+.cf-chip:hover:not(:disabled) {
+  border-color: var(--sf-charcoal);
+}
+.cf-chip[aria-pressed="true"] {
+  background: var(--sf-charcoal);
+  border-color: var(--sf-charcoal);
+  color: var(--sf-on-ink);
+}
+.cf-chip svg {
+  flex: none;
+}
+.cf-read {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.cf-read div {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.cf-read dt {
+  font-weight: 600;
+  color: var(--sf-muted);
+}
+.cf-read dd {
+  margin: 0;
+  font-weight: 800;
+  color: var(--sf-charcoal);
+  overflow-wrap: anywhere;
+}
+.cf-styles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .cf-styles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cf-style {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  border-radius: 14px;
+}
+.cf-thumb {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--sf-border-strong);
+  transition: box-shadow var(--cf-dur) ease;
+}
+.cf-style:hover .cf-thumb {
+  box-shadow: 0 0 0 1px var(--sf-charcoal);
+}
+.cf-style[aria-pressed="true"] .cf-thumb {
+  box-shadow: 0 0 0 2px var(--sf-white), 0 0 0 4px var(--sf-charcoal);
+}
+.cf-style-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sf-charcoal);
+}
+.cf-style-tag {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sf-muted);
+}
+.cf-rows {
+  border-top: 1px solid var(--sf-border-strong);
+}
+.cf-row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--sf-border-strong);
+}
+.cf-row-label {
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sf-charcoal);
+}
+@media (max-width: 640px) {
+  .cf-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cf-row-label {
+    padding-top: 0;
+  }
+}
+.cf-more {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--sf-border-strong);
+}
+.cf-more svg {
+  transition: transform var(--cf-dur) ease;
+}
+.cf-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.cf-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sf-charcoal);
+}
+.cf-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--sf-fill);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--sf-text-2);
+}
+.cf-check input {
+  margin-top: 2px;
+  accent-color: var(--sf-red);
+}
+.cf-check strong {
+  font-weight: 800;
+  color: var(--sf-charcoal);
+}
+.cf-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--sf-fill);
+}
+.cf-seg-btn {
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sf-charcoal);
+  transition: background-color var(--cf-dur) ease;
+}
+.cf-seg-btn[aria-pressed="true"] {
+  background: var(--sf-white);
+  box-shadow: var(--sf-lift);
+}
+.cf-menu {
+  background: var(--sf-white);
+  border: 1px solid var(--sf-border-strong);
+  box-shadow: var(--sf-pop);
+}
+.cf-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color var(--cf-dur) ease;
+}
+.cf-menu-item:hover {
+  background: var(--sf-fill);
+}
+.cf-menu-icon {
+  display: grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--sf-fill);
+  color: var(--sf-charcoal);
+}
+.cf-file {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 999px;
+  background: var(--sf-fill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sf-charcoal);
+}
+.cf-file button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 999px;
+}
+.cf-file button:hover {
+  background: var(--sf-red-tint);
+}
+.cf-drop {
+  border: 2px dashed var(--sf-red);
+  background: var(--sf-red-tint);
+}
+.cf-upload {
+  border: 2px dashed var(--sf-border-strong);
+  background: var(--sf-white);
+  transition: border-color var(--cf-dur) ease;
+}
+.cf-upload:hover {
+  border-color: var(--sf-charcoal);
+}
+.cf-upload[data-filled="true"] {
+  background: var(--sf-good-tint);
+}
+.cf-warn {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--sf-red-tint);
+  color: var(--sf-red-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.cf-warn li {
+  display: flex;
+  gap: 8px;
+}
+.cf-warn svg {
+  flex: none;
+  margin-top: 1px;
+}
+.cf-link {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sf-red-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cf-tag {
+  flex: none;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: var(--sf-fill);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sf-text-2);
+}
+.cf button:focus-visible,
+.cf a:focus-visible,
+.cf input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--sf-charcoal);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf *,
+  .cf {
+    transition: none !important;
+  }
+  .cf-task:active:not(:disabled),
+  .cf-chip:active:not(:disabled),
+  .cf-seg-btn:active,
+  .cf-more[aria-expanded="true"] svg {
+    transform: none;
+  }
+}

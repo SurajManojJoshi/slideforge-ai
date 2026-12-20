@@ -1,0 +1,60 @@
+{
+  "name": "slideforge-ai",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/migrate.mjs && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node scripts/unit/run.mjs",
+    "test:e2e:create": "node scripts/e2e-create-edit.mjs",
+    "diagnostics": "tsx scripts/run-diagnostics.ts",
+    "backup": "node scripts/data-backup.mjs backup",
+    "restore": "node scripts/data-backup.mjs restore"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "@napi-rs/canvas": "^0.1.100",
+    "@xmldom/xmldom": "^0.9.12",
+    "@xyflow/react": "^12.12.0",
+    "dotenv": "17.3.1",
+    "drizzle-orm": "0.45.2",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.0",
+    "mermaid": "^12.2.0",
+    "next": "16.5.0",
+    "pg": "8.20.0",
+    "pptxgenjs": "^4.0.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sharp": "0.35.6",
+    "tsx": "^4.23.15",
+    "unpdf": "^1.9.1",
+    "wordlist-english": "1.2.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "image-size": "^2.3.0",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

@@ -1,0 +1,4 @@
+# Netlify's own default is `next build`, which would skip creating the database tables (scripts/migrate.mjs).
+[build]
+  command = "npm run build"
+  publish = ".next"

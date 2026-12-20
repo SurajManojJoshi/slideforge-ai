@@ -1,0 +1,1524 @@
+[
+ {
+  "title": "Cloud Migration Strategy for a Mid-size Bank",
+  "domain": "Technology & Infrastructure",
+  "narrative": [
+   "title: Cloud Migration Strategy for a Mid-size Bank",
+   "agenda: What we will cover",
+   "bullets: Why cloud migration is on the agenda now",
+   "cards: Three levers to get cloud migration right",
+   "problem-solution: The status quo is not neutral",
+   "process: How cloud migration works end to end",
+   "architecture: Reference architecture for cloud migration",
+   "table: Risks, controls and owners",
+   "conclusion: Decisions, owners and the next 30 days",
+   "qa: Questions & discussion"
+  ],
+  "slides": [
+   {
+    "key": "title",
+    "layout": "title",
+    "title": "Cloud Migration Strategy for a Mid-size Bank",
+    "eyebrow": "Technology & Infrastructure",
+    "purpose": "Establish the topic, the audience and the promise of the deck",
+    "content": {
+     "title": "Cloud Migration Strategy for a Mid-size Bank",
+     "eyebrow": "Technology & Infrastructure",
+     "footnote": "<date>"
+    },
+    "sources": []
+   },
+   {
+    "key": "agenda",
+    "layout": "agenda",
+    "title": "What we will cover",
+    "eyebrow": "Agenda",
+    "purpose": "Give the audience a map of the argument before the detail",
+    "content": {
+     "title": "What we will cover",
+     "eyebrow": "Agenda",
+     "columns": [
+      {
+       "title": "Context",
+       "points": [
+        "Why cloud migration is on the agenda now",
+        "Three levers to get cloud migration right"
+       ]
+      },
+      {
+       "title": "Context",
+       "points": [
+        "The status quo is not neutral",
+        "How cloud migration works end to end"
+       ]
+      },
+      {
+       "title": "Design",
+       "points": [
+        "Reference architecture for cloud migration",
+        "Risks, controls and owners"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "key": "context",
+    "layout": "bullets",
+    "title": "Why cloud migration is on the agenda now",
+    "eyebrow": "Context",
+    "purpose": "Establish urgency and the cost of standing still",
+    "content": {
+     "title": "Why cloud migration is on the agenda now",
+     "eyebrow": "Context",
+     "bullets": [
+      "Cloud migration now sits on the critical path for revenue, not just operations.",
+      "Demand growth is outpacing the rate at which platform teams can absorb change.",
+      "Regulatory and resilience expectations raise the cost of unmanaged technical debt.",
+      "Tooling sprawl makes cost and ownership invisible at the exact moment leadership needs both."
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "levers",
+    "layout": "cards",
+    "title": "Three levers to get cloud migration right",
+    "eyebrow": "The model",
+    "purpose": "Group the response into parallel, memorable workstreams",
+    "content": {
+     "title": "Three levers to get cloud migration right",
+     "eyebrow": "The model",
+     "cards": [
+      {
+       "icon": "01",
+       "title": "Own the foundation",
+       "body": "Standardise the compute, network and identity primitives that every cloud migration workload inherits so teams stop rebuilding the same substrate.",
+       "metric": "≥80% of new workloads on the paved road"
+      },
+      {
+       "icon": "02",
+       "title": "Instrument before scaling",
+       "body": "Attach service-level objectives, cost allocation and change traceability to each capability before capacity growth makes them unaffordable.",
+       "metric": "SLO + cost owner on every tier"
+      },
+      {
+       "icon": "03",
+       "title": "Design for change",
+       "body": "Contract interfaces, isolate failure domains and rehearse degradation so cloud migration can evolve without coordinated downtime.",
+       "metric": "Tested failure domain per tier"
+      }
+     ],
+     "footnote": "Each lever needs an owner, a first milestone and a measurable signal"
+    },
+    "sources": []
+   },
+   {
+    "key": "problem-solution",
+    "layout": "problem-solution",
+    "title": "The status quo is not neutral",
+    "eyebrow": "Problem → response",
+    "purpose": "Quantify the problem qualitatively and frame the counter-move",
+    "content": {
+     "title": "The status quo is not neutral",
+     "eyebrow": "Problem → response",
+     "columns": [
+      {
+       "title": "What the current approach costs",
+       "body": "Cloud migration is typically handled with heroic effort rather than designed capability.",
+       "points": [
+        "Capacity decisions are made on anecdote rather than measured headroom.",
+        "Ownership is shared, so incident follow-through stalls between teams.",
+        "Security and cost controls are retrofitted after architecture is fixed.",
+        "Change windows dominate the calendar because rollback is not rehearsed."
+       ]
+      },
+      {
+       "title": "What changes with a designed approach",
+       "body": "Treat it as a system with owners, guardrails and feedback loops.",
+       "points": [
+        "A paved-road platform with versioned interfaces and explicit deprecation.",
+        "One accountable owner per tier, visible on the operating model slide.",
+        "Guardrails expressed as policy-as-code in the delivery pipeline.",
+        "Reversible releases with pre-agreed rollback and capacity headroom."
+       ]
+      }
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "process",
+    "layout": "process",
+    "title": "How cloud migration works end to end",
+    "eyebrow": "Operating flow",
+    "purpose": "Make the operating flow explicit with clear hand-offs",
+    "content": {
+     "title": "How cloud migration works end to end",
+     "eyebrow": "Operating flow",
+     "steps": [
+      {
+       "title": "Demand intake",
+       "detail": "Requests arrive with a workload profile, target SLO and owner for cloud migration."
+      },
+      {
+       "title": "Design review",
+       "detail": "Architecture is checked against the paved road; exceptions are time-boxed."
+      },
+      {
+       "title": "Automated provisioning",
+       "detail": "Environments are created from versioned templates, never hand-built."
+      },
+      {
+       "title": "Operate & observe",
+       "detail": "SLOs, cost and error budgets are reviewed weekly against the same dashboard."
+      },
+      {
+       "title": "Evolve & retire",
+       "detail": "Deprecation is scheduled with an owner before new variants are added."
+      }
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "architecture",
+    "layout": "architecture",
+    "title": "Reference architecture for cloud migration",
+    "eyebrow": "Architecture",
+    "purpose": "Show the layered system and the interfaces between layers",
+    "content": {
+     "title": "Reference architecture for cloud migration",
+     "eyebrow": "Architecture",
+     "tiers": [
+      {
+       "label": "Experience",
+       "nodes": [
+        "Portal / API gateway",
+        "Automation workflows",
+        "Operator console"
+       ]
+      },
+      {
+       "label": "Control plane",
+       "nodes": [
+        "Identity & policy",
+        "Provisioning",
+        "Observability"
+       ]
+      },
+      {
+       "label": "Workload platform",
+       "nodes": [
+        "Compute pools",
+        "Data services",
+        "Network fabric"
+       ]
+      },
+      {
+       "label": "Foundation",
+       "nodes": [
+        "Facilities & power",
+        "Hardware lifecycle",
+        "Backup & recovery"
+       ]
+      }
+     ],
+     "footnote": "Layers are logical; deployment can consolidate them onto shared platforms"
+    },
+    "sources": []
+   },
+   {
+    "key": "risks",
+    "layout": "table",
+    "title": "Risks, controls and owners",
+    "eyebrow": "Assurance",
+    "purpose": "Demonstrate that failure modes are already designed against",
+    "content": {
+     "title": "Risks, controls and owners",
+     "eyebrow": "Assurance",
+     "table": {
+      "headers": [
+       "Risk",
+       "Exposure",
+       "Control / owner"
+      ],
+      "rows": [
+       [
+        "Capacity surprise",
+        "High",
+        "Quarterly headroom model · Platform lead"
+       ],
+       [
+        "Shadow platforms",
+        "Medium",
+        "Paved-road onboarding · Architecture"
+       ],
+       [
+        "Key-person dependency",
+        "High",
+        "Runbook coverage target · Service owners"
+       ],
+       [
+        "Cost drift",
+        "Medium",
+        "Showback dashboard · FinOps partner"
+       ]
+      ]
+     }
+    },
+    "sources": []
+   },
+   {
+    "key": "conclusion",
+    "layout": "conclusion",
+    "title": "Decisions, owners and the next 30 days",
+    "eyebrow": "Recommendation",
+    "purpose": "Convert the argument into explicit decisions and immediate next actions",
+    "content": {
+     "title": "Decisions, owners and the next 30 days",
+     "eyebrow": "Recommendation",
+     "cards": [
+      {
+       "icon": "1",
+       "title": "Decide",
+       "body": "Approve “Own the foundation” as the first workstream and name one accountable owner."
+      },
+      {
+       "icon": "2",
+       "title": "Fund the evidence",
+       "body": "Baseline the measurement framework in phase one so phase two can be judged on data."
+      },
+      {
+       "icon": "3",
+       "title": "Review at the gate",
+       "body": "Hold a 45-minute decision gate at the end of phase one; cancel or continue on evidence."
+      }
+     ],
+     "bullets": [
+      "Decision requested: mandate “Own the foundation” with a named executive owner",
+      "Next step: 30-day evidence sprint covering service availability and change failure rate",
+      "Review: decide at the end of phase one whether to continue"
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "qa",
+    "layout": "qa",
+    "title": "Questions & discussion",
+    "eyebrow": "Q&A",
+    "purpose": "Open the discussion and capture objections",
+    "content": {
+     "title": "Questions & discussion",
+     "bullets": [
+      "Which lever should start first?",
+      "What evidence would change your mind?",
+      "Who owns the first gate?"
+     ],
+     "footnote": "Cloud Migration Strategy for a Mid-size Bank"
+    }
+   }
+  ],
+  "constraints": [
+   "Audience: Executive leadership team",
+   "Purpose: Secure investment",
+   "Tone: professional",
+   "Target length: 10 slides",
+   "No fabricated statistics, quotations or citations"
+  ],
+  "warnings": [
+   "No source documents were supplied — statistics, quotations and citations were withheld rather than invented."
+  ],
+  "understanding": {
+   "subject": "Cloud migration strategy for a mid-size bank",
+   "phrase": "cloud migration strategy for a mid-size bank",
+   "title": "Cloud Migration Strategy for a Mid-size Bank",
+   "domain": "technology",
+   "domainLabel": "Technology & Infrastructure",
+   "secondaryDomain": "strategy",
+   "plural": false,
+   "focus": null,
+   "event": false,
+   "kind": "decision",
+   "style": "business",
+   "reasons": [
+    "Audience “Executive leadership team” reads as business.",
+    "Subject framed as Technology & Infrastructure, with Business Strategy as a secondary lens (strongest topic signals).",
+    "Deck type: business decision (context → response → evidence → ask)."
+   ]
+  },
+  "arc": "decision",
+  "slideCount": 10,
+  "slideCountReason": null,
+  "knowledge": {
+   "richness": 0,
+   "sources": [],
+   "examples": 0,
+   "definitions": 0,
+   "milestones": 0
+  },
+  "repeatsRemoved": 0
+ },
+ {
+  "title": "Introduction to Photosynthesis",
+  "domain": "General Programme",
+  "narrative": [
+   "title: Introduction to Photosynthesis",
+   "bullets: Why photosynthesis matters",
+   "step-list: Questions about photosynthesis",
+   "qa: Check your understanding"
+  ],
+  "slides": [
+   {
+    "key": "title",
+    "layout": "title",
+    "title": "Introduction to Photosynthesis",
+    "eyebrow": "Learning module",
+    "purpose": "Introduce the subject and who the presentation is for",
+    "content": {
+     "title": "Introduction to Photosynthesis",
+     "eyebrow": "Learning module",
+     "subtitle": "What it is, how it works and why it matters",
+     "footnote": "<date>"
+    },
+    "sources": []
+   },
+   {
+    "key": "why-it-matters",
+    "layout": "bullets",
+    "title": "Why photosynthesis matters",
+    "eyebrow": "Why it matters",
+    "purpose": "Hook the audience with why the subject is worth their attention",
+    "content": {
+     "title": "Why photosynthesis matters",
+     "eyebrow": "Why it matters",
+     "body": "Before the details, think about where photosynthesis shows up in everyday life, study or work.",
+     "bullets": [
+      "Where do we see photosynthesis around us?",
+      "What would change without it?",
+      "Who is affected by it, and how?"
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "guiding-questions",
+    "layout": "step-list",
+    "title": "Questions about photosynthesis",
+    "eyebrow": "Guiding questions",
+    "purpose": "Structure the explanation around the questions learners ask",
+    "content": {
+     "title": "Questions about photosynthesis",
+     "eyebrow": "Guiding questions",
+     "bullets": [
+      "What is photosynthesis?",
+      "How does photosynthesis work?",
+      "Where do we see photosynthesis today?"
+     ],
+     "kicker": "Photosynthesis"
+    },
+    "sources": []
+   },
+   {
+    "key": "quiz",
+    "layout": "qa",
+    "title": "Check your understanding",
+    "eyebrow": "Q&A",
+    "purpose": "Check learning with short questions, then open the floor",
+    "content": {
+     "title": "Check your understanding",
+     "subtitle": "Questions & discussion",
+     "body": "Try to answer these without looking back at the slides.",
+     "bullets": [
+      "In one sentence, what is photosynthesis?",
+      "Why does photosynthesis matter?",
+      "What would you like to learn more about?"
+     ],
+     "footnote": "Introduction to Photosynthesis"
+    }
+   }
+  ],
+  "constraints": [
+   "Audience: Students (student)",
+   "Purpose: Teach the topic clearly",
+   "Storyline: Foundations → Deep dive",
+   "Target length: 6 slides",
+   "No fabricated statistics, quotations or citations"
+  ],
+  "warnings": [
+   "No source documents were supplied — statistics, quotations and citations were withheld rather than invented.",
+   "4 slides were produced instead of 6: there was not enough distinct material for more without padding. Attach sources or enable research for a longer deck.",
+   "No source material was available, so the deck is short and asks the guiding questions instead of inventing facts. Add a document, or try again when research is reachable, for a full deck."
+  ],
+  "understanding": {
+   "subject": "Introduction to photosynthesis",
+   "phrase": "introduction to photosynthesis",
+   "title": "Introduction to Photosynthesis",
+   "domain": "generic",
+   "domainLabel": "General Programme",
+   "secondaryDomain": null,
+   "plural": false,
+   "focus": null,
+   "event": false,
+   "kind": "explainer",
+   "style": "student",
+   "reasons": [
+    "Audience “Students” reads as student.",
+    "No domain signal in the topic, so a general structure is used.",
+    "Deck type: explain the subject (beginning → middle → end), not argue for a decision."
+   ]
+  },
+  "arc": "explainer",
+  "slideCount": 4,
+  "slideCountReason": null,
+  "knowledge": {
+   "richness": 0,
+   "sources": [],
+   "examples": 0,
+   "definitions": 0,
+   "milestones": 0
+  },
+  "repeatsRemoved": 0
+ },
+ {
+  "title": "Product Roadmap for the Mobile App",
+  "domain": "Business Strategy",
+  "narrative": [
+   "title: Product Roadmap for the Mobile App",
+   "agenda: What we will cover",
+   "bullets: Why the mobile app is on the agenda now",
+   "architecture: Reference architecture for the mobile app",
+   "process: How the mobile app works end to end",
+   "two-column: The trade-offs we are choosing",
+   "table: Risks, controls and owners",
+   "kpi: The measurement framework",
+   "cards: Three levers to get the mobile app right",
+   "timeline: A four-phase path to value",
+   "org-chart: Who owns what",
+   "problem-solution: The status quo is not neutral",
+   "conclusion: Decisions, owners and the next 30 days",
+   "qa: Questions & discussion"
+  ],
+  "slides": [
+   {
+    "key": "title",
+    "layout": "title",
+    "title": "Product Roadmap for the Mobile App",
+    "eyebrow": "Business Strategy",
+    "purpose": "Establish the topic, the audience and the promise of the deck",
+    "content": {
+     "title": "Product Roadmap for the Mobile App",
+     "eyebrow": "Business Strategy",
+     "footnote": "<date>"
+    },
+    "sources": []
+   },
+   {
+    "key": "agenda",
+    "layout": "agenda",
+    "title": "What we will cover",
+    "eyebrow": "Agenda",
+    "purpose": "Give the audience a map of the argument before the detail",
+    "content": {
+     "title": "What we will cover",
+     "eyebrow": "Agenda",
+     "columns": [
+      {
+       "title": "Design",
+       "points": [
+        "Why the mobile app is on the agenda now",
+        "Reference architecture for the mobile app",
+        "How the mobile app works end to end"
+       ]
+      },
+      {
+       "title": "Evidence",
+       "points": [
+        "Risks, controls and owners",
+        "The measurement framework",
+        "Three levers to get the mobile app right"
+       ]
+      },
+      {
+       "title": "Design",
+       "points": [
+        "Who owns what",
+        "The status quo is not neutral"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "key": "context",
+    "layout": "bullets",
+    "title": "Why the mobile app is on the agenda now",
+    "eyebrow": "Context",
+    "purpose": "Establish urgency and the cost of standing still",
+    "content": {
+     "title": "Why the mobile app is on the agenda now",
+     "eyebrow": "Context",
+     "bullets": [
+      "Customers are consolidating spend and demanding proof of outcomes.",
+      "Margin pressure is shifting the question from growth at any cost to profitable growth.",
+      "Competitive differentiation is eroding as capabilities become standardised.",
+      "The operating model still rewards volume over retention and quality."
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "architecture",
+    "layout": "architecture",
+    "title": "Reference architecture for the mobile app",
+    "eyebrow": "Architecture",
+    "purpose": "Show the layered system and the interfaces between layers",
+    "content": {
+     "title": "Reference architecture for the mobile app",
+     "eyebrow": "Architecture",
+     "tiers": [
+      {
+       "label": "Growth",
+       "nodes": [
+        "Acquisition",
+        "Retention",
+        "Pricing"
+       ]
+      },
+      {
+       "label": "Offer",
+       "nodes": [
+        "Product",
+        "Service model",
+        "Partnerships"
+       ]
+      },
+      {
+       "label": "Enablement",
+       "nodes": [
+        "Data & insight",
+        "Finance",
+        "Talent"
+       ]
+      }
+     ],
+     "footnote": "Layers are logical; deployment can consolidate them onto shared platforms"
+    },
+    "sources": []
+   },
+   {
+    "key": "process",
+    "layout": "process",
+    "title": "How the mobile app works end to end",
+    "eyebrow": "Operating flow",
+    "purpose": "Make the operating flow explicit with clear hand-offs",
+    "content": {
+     "title": "How the mobile app works end to end",
+     "eyebrow": "Operating flow",
+     "steps": [
+      {
+       "title": "Sense",
+       "detail": "Market and customer signals are reviewed against a fixed metric set."
+      },
+      {
+       "title": "Choose",
+       "detail": "Leadership selects a small set of bets and explicitly stops others."
+      },
+      {
+       "title": "Fund",
+       "detail": "Resources follow the bets; stage gates release money in tranches."
+      },
+      {
+       "title": "Execute",
+       "detail": "Owners ship measurable outcomes and report on the same scorecard."
+      },
+      {
+       "title": "Review",
+       "detail": "Evidence triggers continue, pivot or stop decisions."
+      }
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "tradeoffs",
+    "layout": "two-column",
+    "title": "The trade-offs we are choosing",
+    "eyebrow": "Decisions",
+    "purpose": "Make the decisions explicit so disagreement is productive",
+    "content": {
+     "title": "The trade-offs we are choosing",
+     "eyebrow": "Decisions",
+     "columns": [
+      {
+       "title": "We optimise for",
+       "points": [
+        "Concentration of investment on differentiated work",
+        "One commercial scorecard across functions",
+        "Evidence thresholds agreed before funding",
+        "Shorter decision cycles with named owners"
+       ]
+      },
+      {
+       "title": "We accept as a cost",
+       "points": [
+        "Explicitly stopping work that has supporters",
+        "Short-term revenue that does not fit the thesis",
+        "Slower consensus, faster decisions",
+        "Discomfort from transparent margin data"
+       ]
+      }
+     ],
+     "footnote": "If the room rejects a trade-off, the roadmap changes — decide here, not later"
+    },
+    "sources": []
+   },
+   {
+    "key": "risks",
+    "layout": "table",
+    "title": "Risks, controls and owners",
+    "eyebrow": "Assurance",
+    "purpose": "Demonstrate that failure modes are already designed against",
+    "content": {
+     "title": "Risks, controls and owners",
+     "eyebrow": "Assurance",
+     "table": {
+      "headers": [
+       "Risk",
+       "Exposure",
+       "Control / owner"
+      ],
+      "rows": [
+       [
+        "Portfolio sprawl returns",
+        "High",
+        "Quarterly stop-doing review · Exec team"
+       ],
+       [
+        "Margin erosion",
+        "High",
+        "Pricing guardrails · Commercial lead"
+       ],
+       [
+        "Key partner dependency",
+        "Medium",
+        "Concentration limits · Strategy"
+       ],
+       [
+        "Change fatigue",
+        "Medium",
+        "Sequenced releases · People lead"
+       ]
+      ]
+     }
+    },
+    "sources": []
+   },
+   {
+    "key": "kpi",
+    "layout": "kpi",
+    "title": "The measurement framework",
+    "eyebrow": "Scorecard",
+    "purpose": "Define the metrics that will prove progress, without inventing values",
+    "content": {
+     "title": "The measurement framework",
+     "eyebrow": "Scorecard",
+     "metrics": [
+      {
+       "label": "Net revenue retention",
+       "value": "Baseline to set",
+       "delta": "Segment view, quarterly",
+       "origin": "illustrative",
+       "note": "Framework level — assess locally"
+      },
+      {
+       "label": "Gross margin",
+       "value": "Target defined",
+       "delta": "By offer, not blended",
+       "origin": "illustrative",
+       "note": "Framework level — assess locally"
+      },
+      {
+       "label": "Cost to serve",
+       "value": "Instrumented",
+       "delta": "Per customer cohort",
+       "origin": "illustrative",
+       "note": "Framework level — assess locally"
+      },
+      {
+       "label": "Decision cycle time",
+       "value": "Measured",
+       "delta": "Gate to gate",
+       "origin": "illustrative",
+       "note": "Framework level — assess locally"
+      }
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "levers",
+    "layout": "cards",
+    "title": "Three levers to get the mobile app right",
+    "eyebrow": "The model",
+    "purpose": "Group the response into parallel, memorable workstreams",
+    "content": {
+     "title": "Three levers to get the mobile app right",
+     "eyebrow": "The model",
+     "cards": [
+      {
+       "icon": "01",
+       "title": "Focus the portfolio",
+       "body": "Decide where the mobile app must win and consciously under-invest elsewhere, so investment concentrates on differentiated outcomes.",
+       "metric": "Top-3 bets with funded owners"
+      },
+      {
+       "icon": "02",
+       "title": "Fix the economics",
+       "body": "Make unit economics visible per segment so pricing, retention and service cost can be managed together instead of separately.",
+       "metric": "Unit economics per segment"
+      },
+      {
+       "icon": "03",
+       "title": "Rebuild the operating rhythm",
+       "body": "Move decisions from annual plans to a quarterly evidence review with explicit revisit triggers.",
+       "metric": "Quarterly decision gates held"
+      }
+     ],
+     "footnote": "Each lever needs an owner, a first milestone and a measurable signal"
+    },
+    "sources": []
+   },
+   {
+    "key": "roadmap",
+    "layout": "timeline",
+    "title": "A four-phase path to value",
+    "eyebrow": "Roadmap",
+    "purpose": "Sequence the work so early phases de-risk later value",
+    "content": {
+     "title": "A four-phase path to value",
+     "eyebrow": "Roadmap",
+     "subtitle": "Each phase ends with a decision gate — no phase runs on momentum alone.",
+     "timeline": [
+      {
+       "period": "Month 1",
+       "title": "Sharpen the baseline",
+       "detail": "Agree the commercial scorecard and the segment view for the mobile app."
+      },
+      {
+       "period": "Months 2–3",
+       "title": "Choose the bets",
+       "detail": "Rank opportunities, stop two initiatives, fund the top three."
+      },
+      {
+       "period": "Months 4–6",
+       "title": "Prove the economics",
+       "detail": "Ship one commercial offer with observed unit economics."
+      },
+      {
+       "period": "Months 7–9",
+       "title": "Scale or stop",
+       "detail": "Scale what clears the threshold; stop what does not, without renegotiation."
+      }
+     ],
+     "footnote": "Timings are planning assumptions, not commitments"
+    },
+    "sources": []
+   },
+   {
+    "key": "operating-model",
+    "layout": "org-chart",
+    "title": "Who owns what",
+    "eyebrow": "Operating model",
+    "purpose": "Assign accountability across the operating model",
+    "content": {
+     "title": "Who owns what",
+     "eyebrow": "Operating model",
+     "hierarchy": [
+      {
+       "level": "Accountable",
+       "nodes": [
+        "Chief executive"
+       ]
+      },
+      {
+       "level": "Owns",
+       "nodes": [
+        "Commercial lead",
+        "Product lead",
+        "Operations lead"
+       ]
+      },
+      {
+       "level": "Informs",
+       "nodes": [
+        "Finance",
+        "People",
+        "Data & insight"
+       ]
+      }
+     ],
+     "footnote": "One accountable owner per outcome; contributors are explicit, not implied"
+    },
+    "sources": []
+   },
+   {
+    "key": "problem-solution",
+    "layout": "problem-solution",
+    "title": "The status quo is not neutral",
+    "eyebrow": "Problem → response",
+    "purpose": "Quantify the problem qualitatively and frame the counter-move",
+    "content": {
+     "title": "The status quo is not neutral",
+     "eyebrow": "Problem → response",
+     "columns": [
+      {
+       "title": "What the current approach costs",
+       "body": "The mobile app is typically handled with heroic effort rather than designed capability.",
+       "points": [
+        "Investment is spread thinly across too many initiatives.",
+        "Retention and margin are measured by different teams on different clocks.",
+        "Decision rights are unclear, so escalation becomes the default.",
+        "Plans are refreshed annually; the market moves quarterly."
+       ]
+      },
+      {
+       "title": "What changes with a designed approach",
+       "body": "Treat it as a system with owners, guardrails and feedback loops.",
+       "points": [
+        "An explicit portfolio with named winners and stop-doing decisions.",
+        "One commercial dashboard covering acquisition, retention and cost-to-serve.",
+        "Decision rights documented at each gate with a single accountable owner.",
+        "A quarterly evidence review with pre-agreed thresholds."
+       ]
+      }
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "conclusion",
+    "layout": "conclusion",
+    "title": "Decisions, owners and the next 30 days",
+    "eyebrow": "Recommendation",
+    "purpose": "Convert the argument into explicit decisions and immediate next actions",
+    "content": {
+     "title": "Decisions, owners and the next 30 days",
+     "eyebrow": "Recommendation",
+     "cards": [
+      {
+       "icon": "1",
+       "title": "Decide",
+       "body": "Approve “Focus the portfolio” as the first workstream and name one accountable owner."
+      },
+      {
+       "icon": "2",
+       "title": "Fund the evidence",
+       "body": "Baseline the measurement framework in phase one so phase two can be judged on data."
+      },
+      {
+       "icon": "3",
+       "title": "Review at the gate",
+       "body": "Hold a 45-minute decision gate at the end of phase one; cancel or continue on evidence."
+      }
+     ],
+     "bullets": [
+      "Decision requested: mandate “Focus the portfolio” with a named executive owner",
+      "Next step: 30-day evidence sprint covering net revenue retention and gross margin",
+      "Review: decide at the end of phase one whether to continue"
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "qa",
+    "layout": "qa",
+    "title": "Questions & discussion",
+    "eyebrow": "Q&A",
+    "purpose": "Open the discussion and capture objections",
+    "content": {
+     "title": "Questions & discussion",
+     "bullets": [
+      "Which lever should start first?",
+      "What evidence would change your mind?",
+      "Who owns the first gate?"
+     ],
+     "footnote": "Product Roadmap for the Mobile App"
+    }
+   }
+  ],
+  "constraints": [
+   "Audience: Technical team",
+   "Purpose: Inform and align a decision",
+   "Tone: professional",
+   "Target length: 14 slides",
+   "No fabricated statistics, quotations or citations"
+  ],
+  "warnings": [
+   "No source documents were supplied — statistics, quotations and citations were withheld rather than invented."
+  ],
+  "understanding": {
+   "subject": "Product roadmap for the mobile app",
+   "phrase": "product roadmap for the mobile app",
+   "title": "Product Roadmap for the Mobile App",
+   "domain": "strategy",
+   "domainLabel": "Business Strategy",
+   "secondaryDomain": "product",
+   "plural": false,
+   "focus": null,
+   "event": false,
+   "kind": "technical",
+   "style": "technical",
+   "reasons": [
+    "Audience “Technical team” reads as technical.",
+    "Subject framed as Business Strategy, with Product & Growth as a secondary lens (strongest topic signals).",
+    "Deck type: technical design (context → architecture → how it works → trade-offs)."
+   ]
+  },
+  "arc": "technical",
+  "slideCount": 14,
+  "slideCountReason": null,
+  "knowledge": {
+   "richness": 0,
+   "sources": [],
+   "examples": 0,
+   "definitions": 0,
+   "milestones": 0
+  },
+  "repeatsRemoved": 0
+ },
+ {
+  "title": "Cloud Migration Revenue and Churn Review",
+  "domain": "Finance & Performance",
+  "narrative": [
+   "title: Cloud Migration Revenue and Churn Review",
+   "agenda: What we will cover",
+   "bullets: Why cloud migration revenue and churn review is on the agenda now",
+   "cards: Three levers to get cloud migration revenue and churn review right",
+   "research-findings: Churn fell to 3.1% after the onboarding redesign shipped in July",
+   "problem-solution: The status quo is not neutral",
+   "conclusion: Decisions, owners and the next 30 days",
+   "references: Sources",
+   "qa: Questions & discussion"
+  ],
+  "slides": [
+   {
+    "key": "title",
+    "layout": "title",
+    "title": "Cloud Migration Revenue and Churn Review",
+    "eyebrow": "Finance & Performance",
+    "purpose": "Establish the topic, the audience and the promise of the deck",
+    "content": {
+     "title": "Cloud Migration Revenue and Churn Review",
+     "eyebrow": "Finance & Performance",
+     "footnote": "<date>"
+    },
+    "sources": [
+     {
+      "label": "q3-review.docx",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "agenda",
+    "layout": "agenda",
+    "title": "What we will cover",
+    "eyebrow": "Agenda",
+    "purpose": "Give the audience a map of the argument before the detail",
+    "content": {
+     "title": "What we will cover",
+     "eyebrow": "Agenda",
+     "columns": [
+      {
+       "title": "Context",
+       "points": [
+        "Why cloud migration revenue and churn review is on the agenda now",
+        "Three levers to get cloud migration revenue and churn review right"
+       ]
+      },
+      {
+       "title": "Evidence",
+       "points": [
+        "What the evidence shows",
+        "The status quo is not neutral"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "key": "context",
+    "layout": "bullets",
+    "title": "Why cloud migration revenue and churn review is on the agenda now",
+    "eyebrow": "Context",
+    "purpose": "Establish urgency and the cost of standing still",
+    "content": {
+     "title": "Why cloud migration revenue and churn review is on the agenda now",
+     "eyebrow": "Context",
+     "bullets": [
+      "Revenue quality now matters more than headline growth for cloud migration revenue and churn review.",
+      "Cost base has grown faster than the revenue it supports.",
+      "Working capital is committed before returns are visible.",
+      "Forecast credibility depends on assumptions that are rarely written down."
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "levers",
+    "layout": "cards",
+    "title": "Three levers to get cloud migration revenue and churn review right",
+    "eyebrow": "The model",
+    "purpose": "Group the response into parallel, memorable workstreams",
+    "content": {
+     "title": "Three levers to get cloud migration revenue and churn review right",
+     "eyebrow": "The model",
+     "cards": [
+      {
+       "icon": "01",
+       "title": "Make the numbers traceable",
+       "body": "Every figure in the cloud migration revenue and churn review case should trace to a source, an assumption or an owner — nothing else.",
+       "metric": "100% figures traced"
+      },
+      {
+       "icon": "02",
+       "title": "Separate driver from outcome",
+       "body": "Instrument leading indicators so intervention happens before the outcome is published.",
+       "metric": "Leading indicators reviewed monthly"
+      },
+      {
+       "icon": "03",
+       "title": "Gate the capital",
+       "body": "Release investment in tranches tied to evidence, not to a single annual approval.",
+       "metric": "Tranche gates with evidence"
+      }
+     ],
+     "footnote": "Each lever needs an owner, a first milestone and a measurable signal"
+    },
+    "sources": []
+   },
+   {
+    "key": "findings",
+    "layout": "research-findings",
+    "title": "Churn fell to 3.1% after the onboarding redesign shipped in July",
+    "eyebrow": "Evidence",
+    "purpose": "Surface source-grounded findings with traceable locators",
+    "content": {
+     "title": "Churn fell to 3.1% after the onboarding redesign shipped in July",
+     "eyebrow": "Evidence",
+     "findings": [
+      {
+       "finding": "The cloud migration will reduce infrastructure cost by an estimated 18% over two years.",
+       "evidence": "q3-review.docx · p.2",
+       "confidence": "high"
+      },
+      {
+       "finding": "Revenue grew 12% in the third quarter, driven by enterprise renewals and a stronger pipeline.",
+       "evidence": "q3-review.docx · p.1",
+       "confidence": "high"
+      },
+      {
+       "finding": "Security reviews remain the largest delivery risk for the platform team.",
+       "evidence": "q3-review.docx · p.2",
+       "confidence": "medium"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "label": "q3-review.docx",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "problem-solution",
+    "layout": "problem-solution",
+    "title": "The status quo is not neutral",
+    "eyebrow": "Problem → response",
+    "purpose": "Quantify the problem qualitatively and frame the counter-move",
+    "content": {
+     "title": "The status quo is not neutral",
+     "eyebrow": "Problem → response",
+     "columns": [
+      {
+       "title": "What the current approach costs",
+       "body": "Cloud migration revenue and churn review is typically handled with heroic effort rather than designed capability.",
+       "points": [
+        "Business cases are approved once and rarely revisited.",
+        "Cost allocation obscures which offers create margin.",
+        "Forecast variance is explained after the fact, not predicted.",
+        "Capital is committed without a stop condition."
+       ]
+      },
+      {
+       "title": "What changes with a designed approach",
+       "body": "Treat it as a system with owners, guardrails and feedback loops.",
+       "points": [
+        "A stage-gated funding model with explicit stop conditions.",
+        "Activity-based cost visibility per offer and segment.",
+        "Driver-based forecasting with assumption registers.",
+        "Pre-agreed thresholds for continuation and exit."
+       ]
+      }
+     ]
+    },
+    "sources": []
+   },
+   {
+    "key": "conclusion",
+    "layout": "conclusion",
+    "title": "Decisions, owners and the next 30 days",
+    "eyebrow": "Recommendation",
+    "purpose": "Convert the argument into explicit decisions and immediate next actions",
+    "content": {
+     "title": "Decisions, owners and the next 30 days",
+     "eyebrow": "Recommendation",
+     "cards": [
+      {
+       "icon": "1",
+       "title": "Decide",
+       "body": "Approve “Make the numbers traceable” as the first workstream and name one accountable owner."
+      },
+      {
+       "icon": "2",
+       "title": "Fund the evidence",
+       "body": "Baseline the measurement framework in phase one so phase two can be judged on data."
+      },
+      {
+       "icon": "3",
+       "title": "Review at the gate",
+       "body": "Hold a 45-minute decision gate at the end of phase one; cancel or continue on evidence."
+      }
+     ],
+     "bullets": [
+      "Decision requested: mandate “Make the numbers traceable” with a named executive owner",
+      "Next step: 30-day evidence sprint covering gross margin and forecast accuracy",
+      "Review: decide at the end of phase one whether to continue"
+     ]
+    },
+    "sources": [
+     {
+      "label": "q3-review.docx",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "references",
+    "layout": "references",
+    "title": "Sources",
+    "eyebrow": "References",
+    "purpose": "Expose exactly which sources support the deck and where OCR limited extraction",
+    "content": {
+     "title": "Sources",
+     "eyebrow": "References",
+     "references": [
+      {
+       "label": "q3-review.docx",
+       "kind": "document",
+       "locator": "2 pages processed",
+       "detail": "Uploaded source · 464 characters extracted"
+      },
+      {
+       "label": "Locators cited in this deck",
+       "kind": "document",
+       "locator": "q3-review.docx · p.2; q3-review.docx · p.1"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "label": "q3-review.docx",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "qa",
+    "layout": "qa",
+    "title": "Questions & discussion",
+    "eyebrow": "Q&A",
+    "purpose": "Open the discussion and capture objections",
+    "content": {
+     "title": "Questions & discussion",
+     "bullets": [
+      "Which lever should start first?",
+      "What evidence would change your mind?",
+      "Who owns the first gate?"
+     ],
+     "footnote": "Cloud Migration Revenue and Churn Review"
+    }
+   }
+  ],
+  "constraints": [
+   "Audience: Investors",
+   "Purpose: Secure investment",
+   "Tone: professional",
+   "Target length: 9 slides",
+   "Evidence must be traceable to uploaded documents"
+  ],
+  "warnings": [],
+  "understanding": {
+   "subject": "Cloud migration revenue and churn review",
+   "phrase": "cloud migration revenue and churn review",
+   "title": "Cloud Migration Revenue and Churn Review",
+   "domain": "finance",
+   "domainLabel": "Finance & Performance",
+   "secondaryDomain": "technology",
+   "plural": false,
+   "focus": null,
+   "event": false,
+   "kind": "decision",
+   "style": "investor",
+   "reasons": [
+    "Audience “Investors” reads as investor.",
+    "Subject framed as Finance & Performance, with Technology & Infrastructure as a secondary lens (strongest topic signals).",
+    "Deck type: business decision (context → response → evidence → ask)."
+   ]
+  },
+  "arc": "decision",
+  "slideCount": 9,
+  "slideCountReason": null,
+  "knowledge": {
+   "richness": 4,
+   "sources": [
+    "q3-review.docx"
+   ],
+   "examples": 0,
+   "definitions": 0,
+   "milestones": 0
+  },
+  "repeatsRemoved": 0
+ },
+ {
+  "title": "Research Methods Overview",
+  "domain": "Research & Academic",
+  "narrative": [
+   "title: Research Methods Overview",
+   "bullets: Why research methods matter",
+   "step-list: Questions about research methods",
+   "conclusion: Key takeaways",
+   "references: Sources",
+   "qa: Questions & discussion"
+  ],
+  "slides": [
+   {
+    "key": "title",
+    "layout": "title",
+    "title": "Research Methods Overview",
+    "eyebrow": "Research & Academic",
+    "purpose": "Introduce the subject and who the presentation is for",
+    "content": {
+     "title": "Research Methods Overview",
+     "eyebrow": "Research & Academic",
+     "subtitle": "What it is, how it works and why it matters",
+     "footnote": "<date>"
+    },
+    "sources": [
+     {
+      "label": "a.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     },
+     {
+      "label": "b.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "why-it-matters",
+    "layout": "bullets",
+    "title": "Why research methods matter",
+    "eyebrow": "Why it matters",
+    "purpose": "Hook the audience with why the subject is worth their attention",
+    "content": {
+     "title": "Why research methods matter",
+     "eyebrow": "Why it matters",
+     "bullets": [
+      "Revenue grew 12% in the third quarter, driven by enterprise renewals and a stronger pipeline.",
+      "Churn fell to 3.1% after the onboarding redesign shipped in July.",
+      "The cloud migration will reduce infrastructure cost by an estimated 18% over two years."
+     ],
+     "footnote": "Source: a.txt"
+    },
+    "sources": [
+     {
+      "label": "a.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     },
+     {
+      "label": "b.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "guiding-questions",
+    "layout": "step-list",
+    "title": "Questions about research methods",
+    "eyebrow": "Guiding questions",
+    "purpose": "Structure the explanation around the questions learners ask",
+    "content": {
+     "title": "Questions about research methods",
+     "eyebrow": "Guiding questions",
+     "bullets": [
+      "What are research methods?",
+      "How do research methods work?",
+      "Where do we see research methods today?"
+     ],
+     "kicker": "Research methods"
+    },
+    "sources": []
+   },
+   {
+    "key": "takeaways",
+    "layout": "conclusion",
+    "title": "Key takeaways",
+    "eyebrow": "Remember this",
+    "purpose": "Summarise what the audience should remember",
+    "content": {
+     "title": "Key takeaways",
+     "eyebrow": "Remember this",
+     "bullets": [
+      "Revenue grew 12% in the third quarter, driven by enterprise renewals and a stronger pipeline.",
+      "Churn fell to 3.1% after the onboarding redesign shipped in July.",
+      "The cloud migration will reduce infrastructure cost by an estimated 18% over two years."
+     ],
+     "footnote": "Source: a.txt"
+    },
+    "sources": [
+     {
+      "label": "a.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     },
+     {
+      "label": "b.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "references",
+    "layout": "references",
+    "title": "Sources",
+    "eyebrow": "References",
+    "purpose": "Credit every source used in the presentation",
+    "content": {
+     "title": "Sources",
+     "eyebrow": "References",
+     "references": [
+      {
+       "label": "a.txt",
+       "kind": "document",
+       "locator": "2 pages processed",
+       "detail": "Uploaded source · 464 characters extracted"
+      },
+      {
+       "label": "b.txt",
+       "kind": "document",
+       "locator": "2 pages processed",
+       "detail": "Uploaded source · 464 characters extracted"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "label": "a.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     },
+     {
+      "label": "b.txt",
+      "kind": "document",
+      "locator": "2 pages processed",
+      "detail": "Uploaded source · 464 characters extracted"
+     }
+    ]
+   },
+   {
+    "key": "qa",
+    "layout": "qa",
+    "title": "Questions & discussion",
+    "eyebrow": "Q&A",
+    "purpose": "Invite questions and agree next steps",
+    "content": {
+     "title": "Questions & discussion",
+     "subtitle": "Thank you",
+     "bullets": [
+      "Where do research methods matter most for us?",
+      "Which of these challenges affects us most, and how would we respond?",
+      "What should we do next?"
+     ],
+     "footnote": "Research Methods Overview"
+    }
+   }
+  ],
+  "constraints": [
+   "Audience: Academic reviewers (general)",
+   "Purpose: Inform",
+   "Storyline: Foundations → Deep dive → Wrap-up",
+   "Target length: 8 slides",
+   "Every point is summarised from the listed sources"
+  ],
+  "warnings": [
+   "1 conflicting value(s) detected across sources; they are flagged on a dedicated slide.",
+   "6 repeated point(s) were removed from later slides (already made earlier in the deck)."
+  ],
+  "understanding": {
+   "subject": "Research methods overview",
+   "phrase": "research methods overview",
+   "title": "Research Methods Overview",
+   "domain": "research",
+   "domainLabel": "Research & Academic",
+   "secondaryDomain": null,
+   "plural": false,
+   "focus": null,
+   "event": false,
+   "kind": "explainer",
+   "style": "general",
+   "reasons": [
+    "No specialist audience signal in “Academic reviewers”, so a general register is used.",
+    "Subject framed as Research & Academic (strongest topic signals).",
+    "Deck type: explain the subject (beginning → middle → end), not argue for a decision."
+   ]
+  },
+  "arc": "explainer",
+  "slideCount": 6,
+  "slideCountReason": null,
+  "knowledge": {
+   "richness": 4,
+   "sources": [
+    "a.txt",
+    "b.txt"
+   ],
+   "examples": 0,
+   "definitions": 0,
+   "milestones": 0
+  },
+  "repeatsRemoved": 6
+ }
+]
